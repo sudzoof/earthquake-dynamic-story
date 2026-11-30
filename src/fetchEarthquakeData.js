@@ -1,11 +1,6 @@
 
-async function fetchEarthquakeData() {
+async function fetchEarthquakeData(params=new URLSearchParams({format: 'geojson'})) {
   try {
-    const params = new URLSearchParams({
-      format: 'geojson'
-    });
-
-
     const response = await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?${params}`);
     
     // Check if the response status is OK (200-299)
