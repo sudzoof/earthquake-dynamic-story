@@ -6,9 +6,13 @@ import './App.css'
 import GeoComponent from './components/GeoComponent'
 import DepthMagScatterComponent from './components/DepthMagScatterComponent'
 import fetchEarthquakeData from './fetchEarthquakeData'
-import DepthMagBoxComponent from './components/DepthMagMagBoxComponent'
+import DepthMagBoxComponent from './components/DepthMagBoxComponent'
+import DepthMagHistogramComponent from './components/DepthMagHistogramComponent'
+import SubductionCrossSectionComponent from './components/SubductionCrossSectionComponent'
+import GutenbergRichterComponent from './components/GutenbergRichterComponent'
 
 function App() {
+
   const [count, setCount] = useState(0)
   const [dataJson, setDataJson] = useState(null);
   useEffect(() => { fetchEarthquakeData().then(setDataJson); }, []);
@@ -126,7 +130,9 @@ function App() {
       </div>
       <DepthMagScatterComponent dataJson={dataJson} />
       <DepthMagBoxComponent dataJson={dataJson} />
-      
+      <DepthMagHistogramComponent dataJson={dataJson} />
+      <SubductionCrossSectionComponent dataJson={dataJson} />
+      <GutenbergRichterComponent dataJson={dataJson} />
     </>
   )
 }
