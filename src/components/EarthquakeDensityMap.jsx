@@ -30,13 +30,13 @@ export default function EarthquakeDensityMap({dataJson}) {
   const lon = valid.map((q) => q.longitude);
 
   // Weight by magnitude so stronger quakes contribute more "heat"
-  const z = valid.map((q) => q.magnitude || 1)
+  // const z = valid.map((q) => q.magnitude || 1)
 
   const trace = {
     type: "densitymap",
     lat,
     lon,
-    z,
+    undefined,
     radius,
     coloraxis: "coloraxis",
     hoverinfo: "skip",
