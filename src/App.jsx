@@ -1,7 +1,4 @@
 import { useState, useEffect } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import GeoComponent from './components/GeoComponent'
 import fetchEarthquakeData from './fetchEarthquakeData'
@@ -12,8 +9,6 @@ import AftershockDecayComponent from './components/AftershockDecayComponent'
 import EarthquakeDensityMap from './components/EarthquakeDensityMap'
 
 function App() {
-
-  const [count, setCount] = useState(0)
   const [dataJson, setDataJson] = useState(null);
   const [dataJsonNoto, setDataJsonNoto] = useState(null);
   useEffect(() => { fetchEarthquakeData().then(setDataJson); }, []);
