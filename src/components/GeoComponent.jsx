@@ -74,14 +74,33 @@ function GeoComponent({dataJson}) {
   }
 
   return (
-    <DeckGL
-      initialViewState={{ longitude: -120, latitude: 35, zoom: 3 }}
-      controller={true}
-      getTooltip={tooltip}
-      layers={[baseMap, earthquakeLayer]}
-    >
-      
-    </DeckGL>
+    <div style={{ position: 'relative', width: '100%', height: '100vh' }}>
+      <DeckGL
+        initialViewState={{ longitude: -120, latitude: 35, zoom: 3 }}
+        controller={true}
+        getTooltip={tooltip}
+        layers={[baseMap, earthquakeLayer]}
+      />
+
+      {/* Title overlay */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 16,
+          left: 16,
+          padding: '8px 16px',
+          background: 'rgba(255, 255, 255, 0.9)',
+          borderRadius: 6,
+          boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
+          fontFamily: 'sans-serif',
+          fontSize: 20,
+          fontWeight: 600,
+          pointerEvents: 'none', // lets clicks pass through to the map
+        }}
+      >
+        USGS Earthquakes
+      </div>
+    </div>
   );
 }
 
