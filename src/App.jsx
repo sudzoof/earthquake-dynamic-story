@@ -11,6 +11,7 @@ import DepthMagHistogramComponent from './components/DepthMagHistogramComponent'
 import SubductionCrossSectionComponent from './components/SubductionCrossSectionComponent'
 import GutenbergRichterComponent from './components/GutenbergRichterComponent'
 import AftershockDecayComponent from './components/AftershockDecayComponent'
+import EarthquakeDensityMap from './components/EarthquakeDensityMap'
 
 function App() {
 
@@ -144,12 +145,11 @@ function App() {
       <div style={{ width: '1024px', height: '100vh', position: 'relative' }}>
         <GeoComponent dataJson={dataJson} />
       </div>
-      <DepthMagScatterComponent dataJson={dataJson} />
       <DepthMagBoxComponent dataJson={dataJson} />
-      <DepthMagHistogramComponent dataJson={dataJson} />
       <SubductionCrossSectionComponent dataJson={dataJson} />
       <GutenbergRichterComponent dataJson={dataJson} />
       <AftershockDecayComponent dataJson={dataJsonNoto} />
+      <EarthquakeDensityMap dataJson={dataJson} />
     </>
   )
 }
